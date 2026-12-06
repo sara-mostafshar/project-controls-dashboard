@@ -228,11 +228,34 @@
 .yt-links a.yt-sub:hover{background:#f2f4f8}
 @media print{.yt-links{display:none!important}}
 </style>
+
+
+
+
+
+
+<!-- i18n-head --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap">
+<style>
+.lang-btn{font:700 14px/1 Vazirmatn,system-ui,sans-serif;cursor:pointer;border:1.5px solid currentColor;border-radius:999px;padding:8px 14px;min-height:36px;background:transparent;color:inherit}
+.lang-btn:hover{filter:brightness(1.15)}
+.lang-float{position:fixed;top:12px;right:12px;z-index:9999;background:#7C3AED;color:#fff;border-color:#7C3AED;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+html[dir=rtl] .lang-float{right:auto;left:12px}
+html.lang-fa body, html.lang-fa button, html.lang-fa input, html.lang-fa select, html.lang-fa textarea{font-family:Vazirmatn,system-ui,sans-serif}
+html.lang-fa body{line-height:1.75}
+html[dir=rtl] canvas, html[dir=rtl] .ltr, html[dir=rtl] code{direction:ltr}
+.by .lang-btn{margin-bottom:8px;color:#14213d;border-color:#c9cfdb;background:#fff;font-size:13px;padding:7px 14px}
+html[dir=rtl] .by{text-align:left}
+html[dir=rtl] th, html[dir=rtl] td{text-align:right}
+html[dir=rtl] .mono, html[dir=rtl] .num{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .chev{display:inline-block;transform:scaleX(-1)}
+.lang-row{display:flex;justify-content:flex-start;margin-bottom:6px} header .lang-btn{background:rgba(255,255,255,.92);color:#14213d;border-color:#c9cfdb} html[dir=rtl] .gantt, html[dir=rtl] .gantt *{direction:ltr}
+</style><!-- /i18n-head -->
 </head>
 <body>
 <header>
   <div class="wrap head-row">
     <div>
+      <div class="lang-row"><button class="lang-btn" type="button" lang="fa">فارسی</button></div>
       <p class="eyebrow">Project Controls Dashboard</p>
       <h1 id="projName">Cost &amp; Schedule Performance</h1>
       <div class="meta" id="metaChips"><span class="chip">Load a cost report and/or a schedule to begin</span></div>
@@ -2032,6 +2055,452 @@
   window.__pc = { state, handleFiles, loadSample, openMonth, readIndex, exportCSV, exportAll, importBackup, doImport, saveLayout, resetLayout };
 })();
 </script>
+<!-- i18n-body --><script>
+(function(){
+var T = function(s){ return window.I18N_T ? window.I18N_T(s) : s; };
+window.I18N_FA = {
+"Project Controls Dashboard": "داشبورد کنترل پروژه",
+"Cost & Schedule Performance": "عملکرد هزینه و زمان‌بندی",
+"Load a cost report and/or a schedule to begin": "برای شروع، گزارش هزینه و/یا برنامه زمان‌بندی را بارگذاری کنید",
+"▶ Watch the 3-min video on YouTube": "▶ تماشای ویدیوی ۳ دقیقه‌ای در یوتیوب",
+"Subscribe to my channel": "عضویت در کانال من",
+"Add files": "افزودن فایل",
+"Print / PDF": "چاپ / PDF",
+"Clear data": "پاک کردن داده‌ها",
+"Delete all stored months from this browser": "حذف همه‌ی ماه‌های ذخیره‌شده از این مرورگر",
+"Drop your cost report and schedule here": "گزارش هزینه و برنامه زمان‌بندی را اینجا رها کنید",
+"Cost report as .xlsx / .xls / .csv, schedule as Primavera P6 {0} or MS Project / P6 {1}. Drop them together or one after the other. Sheets are recognised by their column headers, not by their names.": "گزارش هزینه به‌صورت ‎.xlsx / .xls / .csv و برنامه زمان‌بندی به‌صورت Primavera P6 {0} یا MS Project / P6 {1}. می‌توانید با هم یا یکی پس از دیگری رها کنید. برگه‌ها از روی عنوان ستون‌ها شناخته می‌شوند، نه از روی نامشان.",
+"Choose files": "انتخاب فایل‌ها",
+"Try with sample data": "امتحان با داده‌ی نمونه",
+"Sample cost report (.xlsx)": "نمونه‌ی گزارش هزینه (‎.xlsx)",
+"Sample schedule (.xer)": "نمونه‌ی برنامه زمان‌بندی (‎.xer)",
+"KPI summary": "خلاصه‌ی KPI",
+"{0}{1} | {2} with rows such as Project name, Data date, Currency, BAC, PV, EV, AC, SPI, CPI, EAC.": "{0}{1} | {2} با ردیف‌هایی مثل Project name، Data date، Currency، BAC، PV، EV، AC، SPI، CPI، EAC.",
+"Monthly trend": "روند ماهانه",
+"{0}{1} | {2} | {3} | {4} | {5}, optional {6}.": "{0}{1} | {2} | {3} | {4} | {5}، و اختیاری {6}.",
+"Optional cost sheets": "برگه‌های هزینه‌ی اختیاری",
+"{0}Phase / CBS ({1} + {2}), work packages ({3} + {4}), issues / risk log ({5} + {6} / {7}).": "{0}فاز / CBS ({1} + {2})، بسته‌های کاری ({3} + {4})، فهرست مسائل / ریسک‌ها ({5} + {6} / {7}).",
+"{0}P6 .xer or .xml, or MS Project .xml (File › Save As › XML). Activities, WBS, planned and current dates, % complete, total float, logic and data date are read.": "{0}P6 به‌صورت ‎.xer یا ‎.xml، یا MS Project ‎.xml (File › Save As › XML). فعالیت‌ها، WBS، تاریخ‌های برنامه‌ریزی‌شده و فعلی، درصد پیشرفت، شناوری کل، منطق و تاریخ داده خوانده می‌شوند.",
+"Schedule": "زمان‌بندی",
+"Files are read inside this browser only. Nothing is uploaded anywhere.": "فایل‌ها فقط داخل همین مرورگر خوانده می‌شوند. هیچ‌چیز جایی آپلود نمی‌شود.",
+"Download sample data (4 months)": "دانلود داده‌ی نمونه (۴ ماه)",
+"Built by Sara Mostafshar with Claude. Files are read in your browser only. ·": "ساخته‌ی سارا مستفشار با Claude. فایل‌ها فقط در مرورگر شما خوانده می‌شوند. ·",
+"Every value on this page is read from the loaded files or calculated from them, and shows its source. Nothing is estimated or filled in. Months are stored only in this browser. Thresholds: green ≥ 1.00 · orange 0.90–0.99 · red < 0.90. Built by Sara Mostafshar with Claude.": "هر مقدار در این صفحه از فایل‌های بارگذاری‌شده خوانده یا از آن‌ها محاسبه شده و منبعش را نشان می‌دهد. هیچ‌چیز تخمین زده یا پر نشده است. ماه‌ها فقط در همین مرورگر ذخیره می‌شوند. آستانه‌ها: سبز ≥ 1.00 · نارنجی 0.90–0.99 · قرمز < 0.90. ساخته‌ی سارا مستفشار با Claude.",
+"SAMPLE DATA – fictional project": "داده‌ی نمونه – پروژه‌ی فرضی",
+"How to upload:": "نحوه‌ی آپلود:",
+"drop this month's cost report (.xlsx / .csv) and schedule (.xer, or .xml from MS Project / P6) anywhere on the page, together or one after the other. The reporting month is read from the data date and the month is saved in this browser only. To correct a month, use": "گزارش هزینه‌ی این ماه (‎.xlsx / .csv) و برنامه زمان‌بندی (‎.xer، یا ‎.xml از MS Project / P6) را هر جای صفحه رها کنید، با هم یا یکی پس از دیگری. ماه گزارش از تاریخ داده خوانده می‌شود و ماه فقط در همین مرورگر ذخیره می‌شود. برای اصلاح یک ماه، از",
+"in the Stored months table.": "در جدول ماه‌های ذخیره‌شده استفاده کنید.",
+"Replace": "جایگزینی",
+"Key figures": "اعداد کلیدی",
+"Source cell or formula under each value": "سلول منبع یا فرمول زیر هر مقدار",
+"Every value shows its source cell or formula. “—” means the input is missing.": "هر مقدار سلول منبع یا فرمولش را نشان می‌دهد. «—» یعنی ورودی موجود نیست.",
+"Overall progress": "پیشرفت کلی",
+"Cost (EV ÷ BAC) vs schedule (duration-weighted)": "هزینه (EV ÷ BAC) در برابر زمان‌بندی (وزنی بر اساس مدت)",
+"Cost report progress": "پیشرفت طبق گزارش هزینه",
+"Schedule % complete": "درصد پیشرفت زمان‌بندی",
+"duration-weighted": "وزنی بر اساس مدت",
+"Budget used": "بودجه‌ی مصرف‌شده",
+"Budget used = AC ÷ BAC": "بودجه‌ی مصرف‌شده = AC ÷ BAC",
+"Schedule Performance Index": "شاخص عملکرد زمانی",
+"Cost Performance Index": "شاخص عملکرد هزینه",
+"Calculated": "محاسبه‌شده",
+"Reported in file": "گزارش‌شده در فایل",
+"≥ 1.00 on / better than plan": "≥ 1.00 طبق برنامه یا بهتر",
+"0.90 – 0.99 watch": "0.90 – 0.99 زیر نظر",
+"< 0.90 action needed": "< 0.90 نیاز به اقدام",
+"Forecast finish": "پایان پیش‌بینی‌شده",
+"Planned finish": "پایان برنامه‌ریزی‌شده",
+"Forecast delay": "تأخیر پیش‌بینی‌شده",
+"Slightly behind": "کمی عقب",
+"Cost overrun": "فراتر از بودجه",
+"Cost performance": "عملکرد هزینه",
+"Data date": "تاریخ داده",
+"BAC": "BAC",
+"EAC (calc.)": "EAC (محاسبه‌شده)",
+"EAC (reported)": "EAC (گزارش‌شده)",
+"EAC reported": "EAC گزارش‌شده",
+"EAC = BAC ÷ CPI": "EAC = BAC ÷ CPI",
+"BAC − EAC (calc.)": "BAC − EAC (محاسبه‌شده)",
+"PV – planned value": "PV – ارزش برنامه‌ریزی‌شده",
+"EV – earned value": "EV – ارزش کسب‌شده",
+"AC – actual cost": "AC – هزینه‌ی واقعی",
+"Cumulative cost curve": "منحنی تجمعی هزینه",
+"Cumulative values at each data date, BAC dashed": "مقادیر تجمعی در هر تاریخ داده، BAC خط‌چین",
+"Planned value (PV) vs actual cost (AC), cumulative by month": "ارزش برنامه‌ریزی‌شده (PV) در برابر هزینه‌ی واقعی (AC)، تجمعی ماهانه",
+"Planned": "برنامه‌ریزی‌شده",
+"Earned": "کسب‌شده",
+"Actual": "واقعی",
+"Spent": "مصرف‌شده",
+"SPI & CPI by month": "SPI و CPI به تفکیک ماه",
+"As reported in the trend sheet, against 1.00": "همان‌طور که در برگه‌ی روند گزارش شده، در برابر 1.00",
+"Budget by phase": "بودجه به تفکیک فاز",
+"Share of total budget per phase / CBS element": "سهم هر فاز / عنصر CBS از کل بودجه",
+"Budget": "بودجه",
+"Work packages": "بسته‌های کاری",
+"Work package": "بسته‌ی کاری",
+"Owner": "مسئول",
+"Issues & risks": "مسائل و ریسک‌ها",
+"Open issues & risks": "مسائل و ریسک‌های باز",
+"Title": "عنوان",
+"Priority": "اولویت",
+"Cost impact": "اثر هزینه‌ای",
+"Due": "سررسید",
+"Status": "وضعیت",
+"Open": "باز",
+"High": "بالا",
+"Medium": "متوسط",
+"Low": "پایین",
+"Open cost impact": "اثر هزینه‌ای موارد باز",
+"Open items": "موارد باز",
+"Activity status": "وضعیت فعالیت‌ها",
+"Activity status by WBS": "وضعیت فعالیت‌ها به تفکیک WBS",
+"Number of activities per top-level WBS element": "تعداد فعالیت‌ها در هر عنصر سطح بالای WBS",
+"Complete": "تمام‌شده",
+"In progress": "در حال اجرا",
+"Not started": "شروع‌نشده",
+"Activities complete": "فعالیت‌های تمام‌شده",
+"Critical path": "مسیر بحرانی",
+"Most critical open activities": "بحرانی‌ترین فعالیت‌های باز",
+"Lowest total float first": "اول کمترین شناوری کل",
+"Open activities, TF ≤ 0": "فعالیت‌های باز، TF ≤ 0",
+"Open, total float ≤ 0": "باز، شناوری کل ≤ 0",
+"Critical": "بحرانی",
+"Critical (TF ≤ 0)": "بحرانی (TF ≤ 0)",
+"Near-critical": "نزدیک به بحرانی",
+"Near-critical (≤ 10 d)": "نزدیک به بحرانی (≤ 10 روز)",
+"Negative float": "شناوری منفی",
+"Activity": "فعالیت",
+"Start": "شروع",
+"Finish": "پایان",
+"TF (d)": "TF (روز)",
+"Gantt": "نمودار گانت",
+"Project timeline": "خط زمانی پروژه",
+"Open activities only": "فقط فعالیت‌های باز",
+"Critical / near-critical only": "فقط بحرانی / نزدیک به بحرانی",
+"Current": "فعلی",
+"Planned duration": "مدت برنامه‌ریزی‌شده",
+"Hover a row for dates and float. Planned = TASK.target_start_date / target_end_date; current = TASK actual dates, else early start / finish.": "برای دیدن تاریخ‌ها و شناوری، نشانگر را روی یک ردیف ببرید. برنامه‌ریزی‌شده = TASK.target_start_date / target_end_date؛ فعلی = تاریخ‌های واقعی TASK، وگرنه شروع / پایان زودهنگام.",
+"Data quality": "کیفیت داده",
+"Runs automatically on every load": "در هر بارگذاری خودکار اجرا می‌شود",
+"Check": "بررسی",
+"Result": "نتیجه",
+"Reported SPI / CPI match EV ÷ PV and EV ÷ AC": "SPI / CPI گزارش‌شده با EV ÷ PV و EV ÷ AC مطابقت دارند",
+"Forecast at completion matches BAC ÷ CPI": "پیش‌بینی در پایان با BAC ÷ CPI مطابقت دارد",
+"Earned value is not a copy of actual cost": "ارزش کسب‌شده کپی هزینه‌ی واقعی نیست",
+"Identical EV and AC usually means actuals were pasted in as progress": "EV و AC یکسان معمولاً یعنی هزینه‌های واقعی به‌جای پیشرفت وارد شده‌اند",
+"Trend: SPI × PV gives the same EV as CPI × AC": "روند: SPI × PV همان EV را می‌دهد که CPI × AC",
+"Phase budgets reconcile with BAC (±1%)": "بودجه‌ی فازها با BAC تطبیق دارد (±1٪)",
+"Phase budgets add up to BAC (extra)": "جمع بودجه‌ی فازها برابر BAC است (اضافی)",
+"% complete agrees between schedule and cost report": "درصد پیشرفت بین برنامه زمان‌بندی و گزارش هزینه هم‌خوان است",
+"Within 5 percentage points overall, and within 2 points per work package": "در مجموع کمتر از ۵ واحد درصد اختلاف، و برای هر بسته‌ی کاری کمتر از ۲ واحد",
+"Cost report and schedule have the same data date (extra)": "گزارش هزینه و برنامه زمان‌بندی تاریخ داده‌ی یکسان دارند (اضافی)",
+"In-progress activities finish on or after the data date": "فعالیت‌های در حال اجرا در تاریخ داده یا بعد از آن تمام می‌شوند",
+"Activities start after their predecessors (FS / SS logic)": "فعالیت‌ها پس از پیش‌نیازهایشان شروع می‌شوند (منطق FS / SS)",
+"Project finish in the file header matches the latest activity finish": "پایان پروژه در سربرگ فایل با آخرین پایان فعالیت مطابقت دارد",
+"Monthly trend": "روند ماهانه",
+"Project lifecycle (all stored months)": "چرخه‌ی عمر پروژه (همه‌ی ماه‌های ذخیره‌شده)",
+"Stored month, SPI and CPI ≥ 1.00": "ماه ذخیره‌شده، SPI و CPI ≥ 1.00",
+"lowest of SPI/CPI 0.90–0.99": "کمترین SPI/CPI بین 0.90 و 0.99",
+"no SPI/CPI": "بدون SPI/CPI",
+"SPI & CPI by reporting month": "SPI و CPI به تفکیک ماه گزارش",
+"Calculated from each month's EV, PV and AC": "محاسبه‌شده از EV، PV و AC هر ماه",
+"Progress by reporting month": "پیشرفت به تفکیک ماه گزارش",
+"Each point is calculated from that stored month exactly as on the KPI cards.": "هر نقطه دقیقاً مثل کارت‌های KPI از همان ماه ذخیره‌شده محاسبه می‌شود.",
+"Each point is calculated from that stored month exactly as on the KPI cards. Schedule % only for months with a schedule file.": "هر نقطه دقیقاً مثل کارت‌های KPI از همان ماه ذخیره‌شده محاسبه می‌شود. درصد زمان‌بندی فقط برای ماه‌هایی که فایل برنامه دارند.",
+"PV, EV, AC and EAC by reporting month": "PV، EV، AC و EAC به تفکیک ماه گزارش",
+"Forecast finish slip by reporting month": "لغزش پایان پیش‌بینی‌شده به تفکیک ماه گزارش",
+"Forecast finish − planned finish from each month's schedule. Months without a schedule are blank.": "پایان پیش‌بینی‌شده − پایان برنامه‌ریزی‌شده از برنامه‌ی هر ماه. ماه‌های بدون برنامه خالی‌اند.",
+"Forecast vs planned project finish": "پایان پیش‌بینی‌شده در برابر پایان برنامه‌ریزی‌شده‌ی پروژه",
+"Forecast − planned finish, calendar days": "پایان پیش‌بینی‌شده − برنامه‌ریزی‌شده، روز تقویمی",
+"Slip vs planned finish (days)": "لغزش نسبت به پایان برنامه‌ریزی‌شده (روز)",
+"Month vs month": "مقایسه‌ی ماه به ماه",
+"Month A": "ماه A",
+"Month B": "ماه B",
+"Change B − A": "تغییر B − A",
+"KPI": "KPI",
+"Values come from the two stored months, calculated as on the KPI cards. Green = better, red = worse. “—” means one of the months lacks that input.": "مقادیر از دو ماه ذخیره‌شده می‌آیند و مثل کارت‌های KPI محاسبه می‌شوند. سبز = بهتر، قرمز = بدتر. «—» یعنی یکی از ماه‌ها آن ورودی را ندارد.",
+"Period SPI": "SPI دوره",
+"Period CPI": "CPI دوره",
+"Value planned between the months": "ارزش برنامه‌ریزی‌شده بین دو ماه",
+"Value earned between the months": "ارزش کسب‌شده بین دو ماه",
+"Cost spent between the months": "هزینه‌ی مصرف‌شده بین دو ماه",
+"Stored months": "ماه‌های ذخیره‌شده",
+"Months live in this browser only (localStorage, compressed). Clearing browser data deletes them – export a backup regularly.": "ماه‌ها فقط در همین مرورگر ذخیره‌اند (localStorage، فشرده). پاک کردن داده‌های مرورگر آن‌ها را حذف می‌کند – مرتب پشتیبان بگیرید.",
+"Month": "ماه",
+"Files": "فایل‌ها",
+"Uploaded": "تاریخ آپلود",
+"Size": "حجم",
+"Actions": "اقدامات",
+"Delete": "حذف",
+"Delete all months": "حذف همه‌ی ماه‌ها",
+"Export": "خروجی",
+"Export backup": "خروجی پشتیبان",
+"Import backup": "ورود پشتیبان",
+"Upload files": "آپلود فایل‌ها",
+"Storage": "فضای ذخیره",
+"Latest": "آخرین",
+"Latest month": "آخرین ماه",
+"Sample": "نمونه",
+"Save layout": "ذخیره‌ی چیدمان",
+"Reset layout": "بازنشانی چیدمان",
+"KPI CSV": "CSV شاخص‌ها",
+"Breakdowns": "تفکیک‌ها",
+"Source": "منبع",
+"Formula": "فرمول",
+"Value": "مقدار",
+"Note": "یادداشت",
+"Row": "ردیف",
+"Code": "کد",
+"ID": "شناسه",
+"Project": "پروژه",
+"Cost": "هزینه",
+"Cost report": "گزارش هزینه",
+"Cost trend (this month's report)": "روند هزینه (گزارش این ماه)",
+"Primavera P6 (.xer)": "Primavera P6 (‎.xer)",
+"Engineering": "مهندسی",
+"Procurement": "تأمین کالا",
+"Construction": "اجرا",
+"Commissioning": "راه‌اندازی",
+"Project management": "مدیریت پروژه",
+"Project manager": "مدیر پروژه",
+"Issue": "مسئله",
+"Risk": "ریسک",
+"days": "روز",
+"of": "از",
+"of which negative": "که منفی است",
+"Showing": "نمایش",
+"Float = TASK.total_float_hr_cnt ÷ calendar hours per day": "شناوری = TASK.total_float_hr_cnt ÷ ساعت‌های تقویم در روز",
+"TASK.total_float_hr_cnt ÷ calendar hours per day": "TASK.total_float_hr_cnt ÷ ساعت‌های تقویم در روز",
+"Schedule % = Σ(% complete × planned duration) ÷ Σ planned duration, milestones excluded": "درصد زمان‌بندی = Σ(درصد پیشرفت × مدت برنامه‌ریزی‌شده) ÷ Σ مدت برنامه‌ریزی‌شده، بدون مایلستون‌ها",
+"Progress = EV ÷ BAC": "پیشرفت = EV ÷ BAC",
+"(values as reported)": "(مقادیر همان‌طور که گزارش شده)",
+"Calculated{0}EV ÷ AC": "محاسبه‌شده{0}EV ÷ AC",
+"Calculated{0}EV ÷ PV": "محاسبه‌شده{0}EV ÷ PV",
+"Cost report progress{0}EV ÷ BAC": "پیشرفت طبق گزارش هزینه{0}EV ÷ BAC",
+"Schedule % complete{0}duration-weighted": "درصد پیشرفت زمان‌بندی{0}وزنی بر اساس مدت"
+};
+var CHECK = { "passed": "قبول", "warning": "هشدار", "warnings": "هشدار", "failed": "رد" };
+window.I18N_FA_RX = [
+[/^(\d+) passed$/, '$1 قبول'],
+[/^(\d+) warnings?$/, '$1 هشدار'],
+[/^(\d+) failed$/, '$1 رد'],
+[/^(\d+) not run \(input missing\)$/, '$1 اجرا نشد (ورودی موجود نیست)'],
+[/^(\d+) items?$/, '$1 مورد'],
+[/^(\d+) days late$/, '$1 روز تأخیر'],
+[/^(\d+) days early$/, '$1 روز زودتر'],
+[/^On time$/, 'به‌موقع'],
+[/^([+−-][\d.]+) pts$/, '$1 واحد'],
+[/^Data date (\S+ \S+ \S+)( \(.+\))?$/, 'تاریخ داده $1$2'],
+[/^Cost data date: (.+)$/, 'تاریخ داده‌ی هزینه: $1'],
+[/^Schedule data date: (.+)$/, 'تاریخ داده‌ی زمان‌بندی: $1'],
+[/^Report month: (.+)$/, 'ماه گزارش: $1'],
+[/^Last upload: (.+)$/, 'آخرین آپلود: $1'],
+[/^(\d+) stored months$/, '$1 ماه ذخیره‌شده'],
+[/^(\d+) months · ([\d.]+ MB) used$/, '$1 ماه · $2 استفاده‌شده'],
+[/^(\d+) months, (.+)$/, '$1 ماه، $2'],
+[/^([\d.]+ MB) of ~(\d+ MB)$/, '$1 از حدود $2'],
+[/^(\d+) activities incl\. milestones$/, '$1 فعالیت شامل مایلستون‌ها'],
+[/^(\d+) activities, (\d+) relationships$/, '$1 فعالیت، $2 ارتباط'],
+[/^(\d+) of (\d+) activities shown$/, '$1 از $2 فعالیت نمایش داده شده'],
+[/^(\d+) work packages · worst cost variance first$/, '$1 بسته‌ی کاری · اول بدترین انحراف هزینه'],
+[/^(\d+) open of (\d+) · open cost impact (.+) \(sum of column\)$/, '$1 مورد باز از $2 · اثر هزینه‌ای موارد باز $3 (جمع ستون)'],
+[/^Earned \{0\} of \{1\}$/, 'کسب‌شده {0} از {1}'],
+[/^Spent \{0\} · ([\d.]+) pts above progress \(tick mark\)$/, 'مصرف‌شده {0} · $1 واحد بالاتر از پیشرفت (علامت تیک)'],
+[/^Spent \{0\} · ([\d.]+) pts below progress \(tick mark\)$/, 'مصرف‌شده {0} · $1 واحد پایین‌تر از پیشرفت (علامت تیک)'],
+[/^Near-critical = total float ≤ \{0\} days$/, 'نزدیک به بحرانی = شناوری کل ≤ {0} روز'],
+[/^(.+) \(sample\)$/, '$1 (نمونه)'],
+[/^Between (.+) and (.+)$/, 'بین $1 و $2'],
+[/^Within (\d+) days \((.+)\)$/, function(m,a,b){ return 'کمتر از ' + a + ' روز (' + b.replace('cost', 'هزینه').replace('schedule', 'زمان‌بندی') + ')'; }],
+[/^(\d+) difference\(s\) larger than ±0\.005$/, '$1 اختلاف بزرگ‌تر از ±0.005'],
+[/^(\d+) relationship\(s\) out of sequence\. Lags are ignored, so only clear violations are listed\.$/, '$1 ارتباط خارج از ترتیب. تأخیرها (Lag) نادیده گرفته می‌شوند، پس فقط تخلف‌های واضح فهرست می‌شوند.'],
+[/^(\d+) in-progress activit(?:y has|ies have) a finish date in the past – update progress or reschedule$/, '$1 فعالیت در حال اجرا تاریخ پایان در گذشته دارد – پیشرفت را به‌روز کنید یا برنامه را بازبینی کنید'],
+[/^(\d+) of (\d+) months imply two different EVs \(tolerance allows for 2-decimal rounding of SPI and CPI\)$/, '$1 از $2 ماه دو EV متفاوت نتیجه می‌دهند (رواداری، گرد کردن دو رقم اعشار SPI و CPI را در نظر می‌گیرد)'],
+[/^⚠ Reported ([\d.]+) ≠ calculated ([\d.]+) \(difference ([+−-][\d.]+)\)\. The gauge shows the calculated value\.$/, '⚠ مقدار گزارش‌شده $1 ≠ محاسبه‌شده $2 (اختلاف $3). نشانگر مقدار محاسبه‌شده را نشان می‌دهد.'],
+[/^Reported (.+) \((.+)\) vs BAC ÷ CPI = (.+) \((.+)\)\. Expected if the forecast is bottom-up – confirm the method\.$/, 'گزارش‌شده $1 ($2) در برابر BAC ÷ CPI = $3 ($4). اگر پیش‌بینی از پایین به بالا باشد طبیعی است – روش را تأیید کنید.'],
+[/^(SPI|CPI) reported ([\d.]+) \((.+)\) but (EV ÷ \w+) = ([\d.]+)$/, '$1 گزارش‌شده $2 ($3) ولی $4 = $5'],
+[/^Header PROJECT\.scd_end_date = (.+), latest activity finish = (.+), (\d+) day\(s\) apart\. The schedule may not have been recalculated before export\.$/, 'سربرگ PROJECT.scd_end_date = $1، آخرین پایان فعالیت = $2، اختلاف $3 روز. ممکن است برنامه قبل از خروجی گرفتن دوباره محاسبه نشده باشد.'],
+[/^Work package (\S+) \((.+)\): EV = AC = (.+)$/, 'بسته‌ی کاری $1 ($2): EV = AC = $3'],
+[/^(.+) starts (.+) \(actual\) before predecessor (.+) finishes (.+) \((FS|SS)\)$/, '$1 در $2 (واقعی) شروع شده، پیش از اینکه پیش‌نیاز $3 در $4 تمام شود ($5)'],
+[/^(.+): current finish (.+), data date (.+)$/, '$1: پایان فعلی $2، تاریخ داده $3'],
+[/^Showing \{0\} \(sample data\)\. Month taken from cost report data date (.+) \((.+)\)\. Uploaded (.+)\.$/, 'نمایش {0} (داده‌ی نمونه). ماه از تاریخ داده‌ی گزارش هزینه $1 ($2) گرفته شده. آپلود: $3.'],
+[/^KPI summary: sheet “(.+)”, rows (.+)$/, 'خلاصه‌ی KPI: برگه‌ی «$1»، ردیف‌های $2'],
+[/^Monthly trend: sheet “(.+)”, rows (.+)$/, 'روند ماهانه: برگه‌ی «$1»، ردیف‌های $2'],
+[/^Phase \/ CBS summary: sheet “(.+)”, rows (.+)$/, 'خلاصه‌ی فاز / CBS: برگه‌ی «$1»، ردیف‌های $2'],
+[/^Work packages: sheet “(.+)”, (\d+) rows$/, 'بسته‌های کاری: برگه‌ی «$1»، $2 ردیف'],
+[/^Issues \/ risk log: sheet “(.+)”, (\d+) rows$/, 'فهرست مسائل / ریسک‌ها: برگه‌ی «$1»، $2 ردیف'],
+[/^Start = earliest activity start; planned finish = latest TASK\.target_start_date \/ target_end_date; forecast finish = latest TASK actual dates, else early start \/ finish \((.+)\)\. Dots: one per stored month at month end, coloured by the lower of that month's calculated SPI and CPI\.$/, 'شروع = زودترین شروع فعالیت؛ پایان برنامه‌ریزی‌شده = آخرین TASK.target_start_date / target_end_date؛ پایان پیش‌بینی‌شده = آخرین تاریخ‌های واقعی TASK، وگرنه شروع / پایان زودهنگام ($1). نقطه‌ها: برای هر ماه ذخیره‌شده یکی در پایان ماه، با رنگ کمترین SPI و CPI محاسبه‌شده‌ی آن ماه.'],
+[/^Planned = latest TASK\.target_start_date \/ target_end_date; forecast = latest TASK actual dates, else early start \/ finish; slip = forecast − planned in calendar days$/, 'برنامه‌ریزی‌شده = آخرین TASK.target_start_date / target_end_date؛ پیش‌بینی = آخرین تاریخ‌های واقعی TASK، وگرنه شروع / پایان زودهنگام؛ لغزش = پیش‌بینی − برنامه به روز تقویمی'],
+[/^(?:Trend )?(\w\w\w \d\d) \(row (\d+)\): (.+)$/, function(m,a,b,c){ return a + ' (ردیف ' + b + '): ' + c.replace(' but ', ' ولی ').replace('reported', 'گزارش‌شده').replace('(gap', '(اختلاف'); }],
+[/^(\d+) KB$/, '$1 KB'],
+[/^· (Engineering|Procurement|Construction|Commissioning|Project management|Issue|Risk)$/, function(m,a){ return '· ' + T(a); }]
+];
+})();
+
+</script><script>
+/* English / فارسی language switch – Sara Mostafshar. Text is translated in the page only; your data is never changed. */
+(function () {
+  var D = window.I18N_FA || {}, RX = window.I18N_FA_RX || [];
+  var KEY = 'sm-lang', lang = 'en';
+  try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem(KEY) || 'en'; } catch (e) {}
+  if (lang !== 'fa') lang = 'en';
+  var orig = new WeakMap(), attrOrig = new WeakMap(), busy = false, missing = new Set();
+  var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, CODE: 1, SVG: 1, CANVAS: 1 };
+  var LETTERS = /[A-Za-z]{2}/;
+  function norm(s) { return s.replace(/[\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim(); }
+  var LTR_RUN = /(?:[−+-]?(?:EUR|USD|GBP|SEK) [\d,.]+[kM]?|[−+-]?\d[\d,.]*\s?[kM]?\s(?:EUR|USD|GBP|SEK)\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{2}\.\d{2}\.\d{4}\b|\b\d{1,2}[ .](?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?[ .]\d{4}\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]* \d{4}\b|\b[A-Z]{1,4}[- ]?\d[\w./-]*|(?:^|(?<=[\s(]))[−+-]\d[\d,.]*%?)/g;
+  function bidi(s) { return typeof s === 'string' && /[\u0600-\u06FF]/.test(s) && s.indexOf('\u2068') < 0 ? s.replace(LTR_RUN, '\u2068$&\u2069') : s; }
+  function fixDir(n) {
+    var v = n.nodeValue, nv = v;
+    if (!/\d/.test(v) || /[\u2066\u2068]/.test(v)) return;
+    if (/[\u0600-\u06FF]/.test(v)) nv = bidi(v);
+    else if (v.trim()) nv = v.replace(/\S[\s\S]*\S|\S/, '\u2066$&\u2069');
+    if (nv !== v) { if (!orig.has(n)) orig.set(n, v); n.nodeValue = nv; }
+  }
+  function look0(k) {
+    if (!k) return null;
+    if (Object.prototype.hasOwnProperty.call(D, k)) return D[k];
+    for (var i = 0; i < RX.length; i++) {
+      var m = k.match(RX[i][0]);
+      if (m) { var r = typeof RX[i][1] === 'function' ? RX[i][1].apply(null, m) : k.replace(RX[i][0], RX[i][1]); if (r != null) return r; }
+    }
+    return null;
+  }
+  function look(k) { var r = look0(k); return r == null ? r : bidi(String(r)); }
+  window.I18N_T = function (s) { if (lang !== 'fa') return s; var t = look(norm(String(s))); return t == null ? s : t; };
+  function skipped(el) { return !el || SKIP[el.tagName] || el.closest('[data-noi18n],code,svg'); }
+  function keyOf(el) {
+    var parts = [], kids = [], hasText = false;
+    el.childNodes.forEach(function (n) {
+      if (n.nodeType === 3) { parts.push(n.nodeValue); if (LETTERS.test(n.nodeValue)) hasText = true; }
+      else if (n.nodeType === 1) { parts.push('{' + kids.length + '}'); kids.push(n); }
+    });
+    return { key: norm(parts.join('')), kids: kids, hasText: hasText };
+  }
+  function translateEl(el) {
+    if (skipped(el)) return;
+    if (!orig.has(el)) {
+      var k = keyOf(el);
+      if (k.hasText) {
+        var t = look(k.key);
+        if (t != null && k.kids.length) {
+          orig.set(el, Array.prototype.slice.call(el.childNodes));
+          var frag = document.createDocumentFragment();
+          String(t).split(/(\{\d+\})/).forEach(function (p) {
+            var m = p.match(/^\{(\d+)\}$/);
+            if (m && k.kids[+m[1]]) frag.appendChild(k.kids[+m[1]]);
+            else if (p) frag.appendChild(document.createTextNode(p));
+          });
+          el.replaceChildren(frag);
+        } else if (t != null && t !== k.key) {
+          orig.set(el, Array.prototype.slice.call(el.childNodes));
+          el.replaceChildren(document.createTextNode(t));
+        } else {
+          el.childNodes.forEach(function (n) {
+            if (n.nodeType !== 3 || !LETTERS.test(n.nodeValue)) return;
+            var tt = look(norm(n.nodeValue));
+            if (tt != null) { var nv = n.nodeValue.replace(/\S[\s\S]*\S|\S/, tt); if (nv !== n.nodeValue) { orig.set(n, n.nodeValue); n.nodeValue = nv; } }
+            else missing.add(norm(n.nodeValue));
+          });
+          if (k.kids.length) missing.add('[block] ' + k.key);
+        }
+      }
+    }
+    el.childNodes.forEach(function (n) { if (n.nodeType === 3) fixDir(n); });
+    ['placeholder', 'title', 'aria-label', 'alt'].forEach(function (a) {
+      var v = el.getAttribute && el.getAttribute(a);
+      if (!v || !LETTERS.test(v)) return;
+      var t = look(norm(v));
+      if (t != null && t !== v) { var o = attrOrig.get(el) || {}; if (!(a in o)) o[a] = v; attrOrig.set(el, o); el.setAttribute(a, t); }
+    });
+    Array.prototype.slice.call(el.children).forEach(translateEl);
+  }
+  function restoreEl(el) {
+    if (el.nodeType === 1) {
+      var o = attrOrig.get(el); if (o) { for (var a in o) el.setAttribute(a, o[a]); attrOrig.delete(el); }
+    }
+    if (orig.has(el)) {
+      var v = orig.get(el); orig.delete(el);
+      if (el.nodeType === 3) { el.nodeValue = v; return; }
+      el.replaceChildren.apply(el, v);
+    }
+    Array.prototype.slice.call(el.childNodes).forEach(restoreEl);
+  }
+  var docTitle = document.title;
+  function charts() {
+    if (!window.Chart || !Chart.instances) return;
+    Object.values(Chart.instances).forEach(function (c) { try { c.update('none'); } catch (e) {} });
+  }
+  function chartPlugin() {
+    if (!window.Chart || Chart.__i18n) return; Chart.__i18n = true;
+    function tr(v) { return Array.isArray(v) ? v.map(tr) : (typeof v === 'string' ? window.I18N_T(v) : v); }
+    function swap(obj, prop, store) {
+      if (!obj || obj[prop] == null) return;
+      var cur = obj[prop], sk = '__i18n_' + prop;
+      if (!obj[sk] || (JSON.stringify(cur) !== JSON.stringify(obj[sk].fa) && JSON.stringify(cur) !== JSON.stringify(obj[sk].en))) obj[sk] = { en: cur };
+      var en = obj[sk].en, fa = tr(en); obj[sk].fa = fa;
+      obj[prop] = lang === 'fa' ? fa : en;
+    }
+    Chart.register({ id: 'i18n', beforeUpdate: function (c) {
+      var d = c.config.data, o = c.config.options || {}, pl = o.plugins || {};
+      swap(d, 'labels'); (d.datasets || []).forEach(function (s) { swap(s, 'label'); });
+      if (pl.title) swap(pl.title, 'text');
+      Object.values(o.scales || {}).forEach(function (s) { if (s && s.title) swap(s.title, 'text'); });
+    } });
+  }
+  var obs = new MutationObserver(function (list) {
+    if (busy || lang !== 'fa') return;
+    busy = true;
+    list.forEach(function (m) {
+      var t = m.type === 'characterData' ? m.target.parentElement : m.target;
+      if (!t || t.nodeType !== 1) return;
+      if (m.type === 'childList') { orig.delete(t); m.addedNodes.forEach(function (n) { if (n.nodeType === 1) translateEl(n); }); translateEl(t); }
+      else if (m.type === 'characterData') { orig.delete(m.target); orig.delete(t); translateEl(t); }
+      else if (m.type === 'attributes') { var o = attrOrig.get(t); if (o) delete o[m.attributeName]; translateEl(t); }
+    });
+    obs.takeRecords();
+    busy = false;
+  });
+  function linkLang() {
+    document.querySelectorAll('a[href*="sara-mostafshar.github.io"]').forEach(function (a) {
+      try { var u = new URL(a.href); if (lang === 'fa') u.searchParams.set('lang', 'fa'); else u.searchParams.delete('lang'); a.href = u.toString(); } catch (e) {}
+    });
+  }
+  function apply() {
+    busy = true;
+    var h = document.documentElement;
+    h.lang = lang === 'fa' ? 'fa' : 'en'; h.dir = lang === 'fa' ? 'rtl' : 'ltr';
+    h.classList.toggle('lang-fa', lang === 'fa');
+    if (lang === 'fa') { translateEl(document.body); document.title = window.I18N_T(docTitle); }
+    else { restoreEl(document.body); document.title = docTitle; }
+    document.querySelectorAll('.lang-btn').forEach(function (b) { b.textContent = lang === 'fa' ? 'English' : 'فارسی'; b.setAttribute('lang', lang === 'fa' ? 'en' : 'fa'); b.setAttribute('aria-label', lang === 'fa' ? 'Switch to English' : 'تغییر زبان به فارسی'); });
+    linkLang(); charts();
+    obs.takeRecords();
+    busy = false;
+    if (lang === 'fa') obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title', 'aria-label', 'alt'] });
+    else obs.disconnect();
+  }
+  function set(l) {
+    lang = l; try { localStorage.setItem(KEY, l); } catch (e) {}
+    try { var u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.set('lang', l); history.replaceState(null, '', u); } } catch (e) {}
+    busy = true; obs.disconnect();
+    try { document.dispatchEvent(new CustomEvent('i18n:change', { detail: { lang: l } })); } catch (e) {}
+    busy = false;
+    apply();
+    try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'lang-' + l, title: 'lang-' + l, event: true }); } catch (e) {}
+  }
+  window.I18N_LANG = function () { return lang; };
+  window.I18N_MISSING = function () { return Array.from(missing); };
+  function init() {
+    if (!document.querySelector('.lang-btn')) {
+      var b = document.createElement('button'); b.className = 'lang-btn lang-float'; b.type = 'button'; document.body.appendChild(b);
+    }
+    document.querySelectorAll('.lang-btn').forEach(function (b) { b.addEventListener('click', function () { set(lang === 'fa' ? 'en' : 'fa'); }); });
+    chartPlugin();
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script><!-- /i18n-body -->
 <!-- Visitor count (GoatCounter, no cookies) -->
 <script>
 /* Anonymous usage counting with GoatCounter: only button names are sent, never file contents or data. */
